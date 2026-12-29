@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квартира у Босфора</title>
+<meta name="description" content="Осмотритесь по сторонам, нажмите на диван, пол или стену и соберите свой интерьер.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Квартира у Босфора: 3D-показ">
+<meta property="og:description" content="Осмотритесь по сторонам, нажмите на диван, пол или стену и соберите свой интерьер.">
+<meta property="og:url" content="https://ruwada.github.io/carousels/kvartira-bosfor/">
+<meta property="og:image" content="https://ruwada.github.io/carousels/kvartira-bosfor/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e34b36' d='M12 3 2 11h3v9h14v-9h3z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Квартира. Ведите пальцем или мышью, чтобы осмотреться"></canvas>
+<div id="dots"></div>
+<header>
+  <div><h1>Квартира у Босфора</h1><p>Пример интерьера</p></div>
+  <div id="light" role="group" aria-label="Освещение"><button data-e="0" aria-pressed="true">День</button><button data-e="1" aria-pressed="false">Вечер</button></div>
+</header>
+<p id="hint">Нажмите на диван, пол или стену, чтобы изменить</p>
+<footer>
+  <section id="home">
+    <nav id="rooms" aria-label="Комнаты"></nav>
+    <div id="acts"><button id="bStyle">Стили</button><button id="bMine" class="main">Мой вариант</button></div>
+  </section>
+  <section id="edit" hidden>
+    <div class="top"><h2></h2><button class="close" aria-label="Закрыть">Готово</button></div>
+    <div id="opts"></div>
+  </section>
+  <section id="mine" hidden>
+    <div class="top"><h2>Мой вариант</h2><button class="close" aria-label="Закрыть">Закрыть</button></div>
+    <ul></ul>
+    <div class="row"><a id="wa" class="main" target="_blank" rel="noopener">Отправить в WhatsApp</a><button id="copy">Скопировать</button><button id="reset">Сбросить</button></div>
+  </section>
+</footer>
+<p id="wait" hidden role="status">Загружаем</p>
+<div id="load"><p>Квартира у Босфора</p><div><i></i></div><small>Открываем квартиру</small></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
