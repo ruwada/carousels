@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Квартира в Дубае: пройдитесь сами</title>
+<meta name="description" content="Выйдите на балкон, спуститесь к воде, дойдите до фонтана. Вы сами выбираете, куда идти.">
+<meta property="og:title" content="Квартира в Дубае: пройдитесь сами">
+<meta property="og:description" content="Вы сами выбираете, куда идти: балкон, Марина, пляж, Бурдж-Халифа, фонтан.">
+<meta property="og:image" content="https://ruwada.github.io/carousels/dubai/v/marina.jpg">
+<meta name="theme-color" content="#0d0b09">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0d0b09;color:#fff;font:500 17px/1.3 Onest,system-ui,sans-serif;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{position:fixed;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:transform,opacity;background-size:cover}
+.scene video{width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 20%,#0000 60%,#000b)}
+#pins{position:fixed;inset:0;pointer-events:none;transition:opacity .25s}
+#pins.off{opacity:0}#pins.off *{pointer-events:none!important}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:11px;min-height:52px;padding:6px 20px 6px 6px;border-radius:26px;background:#14100cc9;white-space:nowrap;font-weight:600;will-change:transform}
+.pin i{width:40px;height:40px;border-radius:50%;background:#fff;position:relative;flex:none;transition:transform .2s}
+.pin i:before,.pin i:after{content:"";position:absolute;left:12px;top:18.500px;width:16px;height:3px;border-radius:2px;background:#14100c}
+.pin i:after{transform:rotate(90deg)}
+.pin:hover{background:#14100cf2}.pin:hover i{transform:scale(1.1)}
+.pin.wait i:before,.pin.wait i:after{display:none}
+.pin.wait i{background:conic-gradient(#fff 25%,#fff5 0);animation:sp .8s linear infinite;-webkit-mask:radial-gradient(#0000 11px,#000 12px)}
+@keyframes sp{to{transform:rotate(1turn)}}
+.top{position:fixed;left:0;right:0;top:0;padding:max(20px,env(safe-area-inset-top)) 32px 0;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.top>*{pointer-events:auto}
+.b{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:24px;background:#14100cc9;font-weight:600}
+.b:hover{background:#14100cf2}
+.b svg{width:20px;height:20px;flex:none}
+#back{max-width:60vw}#back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#back[hidden]{display:flex;visibility:hidden}
+.bot{position:fixed;left:0;right:0;bottom:0;padding:0 32px max(28px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
+h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+#hint{margin-bottom:10px;transition:opacity .5s}
+.wa{pointer-events:auto;background:#fff;color:#14100c;min-height:54px;padding:0 26px;border-radius:27px;display:flex;align-items:center;font-weight:600;white-space:nowrap}
+.wa:hover{background:#efe7dc}
+#all{position:fixed;inset:0;background:#0d0b09f5;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 32px 40px;visibility:hidden;opacity:0;transition:.25s}
+#all.on{visibility:visible;opacity:1}
+#all header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+#all h2{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 16px}
+.grid button{text-align:left;font-weight:600}
+.grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.grid button:hover img{filter:brightness(1.15)}
+.grid .here img{outline:3px solid #fff}
+#start{position:fixed;inset:0;margin:auto;width:max-content;height:58px;background:#fff;color:#14100c;border-radius:29px;padding:0 30px;font-weight:600}
+[hidden]{display:none}#back em{font-style:normal}
+@media(max-width:700px),(orientation:portrait){
+ body{font-size:16px}#back em{display:none}.top{padding-left:14px;padding-right:14px}.b{padding:0 16px}
+ .bot{padding:0 16px max(20px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:14px}
+ .wa{justify-content:center}.pin{min-height:48px;gap:9px;padding:5px 15px 5px 5px;font-size:15px}.pin i{width:38px;height:38px}.pin i:before,.pin i:after{left:11px;top:17.500px}
+ #all{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr 1fr;gap:18px 12px}
+}
+@media(max-height:480px){.bot{flex-direction:row;align-items:flex-end;padding-bottom:14px}h1{font-size:30px}#hint{display:none}.top{padding-top:12px}}
+</style></head><body>
+<div id="stage"></div><div class="shade"></div><div id="pins"></div>
+<div class="top"><button class="b" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
+<button class="b" id="open">Все места</button></div>
+<div class="bot"><div><p id="hint">Нажмите туда, куда хотите пойти</p><h1 id="name"></h1></div>
+<a class="wa" id="wa" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+<div id="all" role="dialog" aria-label="Все места"><header><h2>Куда пойдём?</h2><button class="b" id="close">Закрыть</button></header><div class="grid" id="grid"></div></div>
+<button id="start" hidden>Начать прогулку</button>
+<script src="data.js"></script>
+<script>
+const PHONE='';            // номер клиента для WhatsApp, только цифры
+const HOME='gostinaya',$=i=>document.getElementById(i),stage=$('stage'),pinsBox=$('pins');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tall=()=>innerWidth/innerHeight<.8;
+let mode=tall(),scenes={},cur=null,busy=false,pins=[],seen=[];
+const src=k=>(mode?'m/':'v/')+k+'.mp4';
+function scene(k){
+  if(scenes[k])return scenes[k];
+  const d=document.createElement('div');d.className='scene';
+  const v=document.createElement('video');
+  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=src(k);
+  d.append(v);stage.append(d);return scenes[k]={d,v};
+}
+function drop(k){const s=scenes[k];if(!s)return;delete scenes[k];s.v.pause();s.v.removeAttribute('src');s.v.load();s.d.remove()}
+const ready=v=>new Promise(r=>{if(v.readyState>=3)return r();const f=()=>{clearTimeout(t);r()};v.addEventListener('canplay',f,{once:true});const t=setTimeout(f,12000)});
+function drawPins(k){
+  pinsBox.textContent='';
+  pins=PLACES[k].p.map(([to,label,pos])=>{
+    const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i>';b.append(label);
+    b.onclick=()=>visit(to,b);pinsBox.append(b);return{b,pos,to,w:b.offsetWidth,h:b.offsetHeight}});
+  place();
+}
+// кнопки держатся за свои места в кадре, пока видео идёт
+function place(){
+  if(!cur)return;const v=scenes[cur].v,W=innerWidth,H=innerHeight,P=PLACES[cur];
+  const ar=16/9,sc=mode?Math.max(H,W*16/9):Math.max(H,W/ar),vw=sc*ar;            // высота и ширина полного кадра на экране
+  const left=mode?W/2-P.fx*vw:(W-vw)/2,top=(H-sc)/2;
+  const t=v.currentTime*10,r=mode?19:20,small=W<=700||mode;
+  const top0=small?84:92,bot0=H-(H<480?84:small?($('hint').hidden?150:176):150);
+  const q=pins.map(p=>{const n=p.pos.length/2,i=Math.min(n-1,Math.floor(t)),j=Math.min(n-1,i+1),f=Math.min(1,t-i);
+    let x=left+vw*(p.pos[2*i]*(1-f)+p.pos[2*j]*f)/100-r-6,y=top+sc*(p.pos[2*i+1]*(1-f)+p.pos[2*j+1]*f)/100-p.h/2;
+    return{p,x:Math.max(12,Math.min(W-p.w-12,x)),y:Math.max(top0,Math.min(bot0-p.h,y))}});
+  // не даём кнопкам налезать друг на друга
+  const s=pins.length>1?[...q].sort((a,b)=>order(a)-order(b)):q;
+  for(let n=0;n<3;n++)for(let a=0;a<s.length;a++)for(let b=a+1;b<s.length;b++){const A=s[a],B=s[b];
+    if(A.x<B.x+B.p.w+10&&B.x<A.x+A.p.w+10){const need=A.p.h+10-(B.y-A.y);if(need>0){A.y-=need/2;B.y+=need/2;if(A.y<top0){B.y+=top0-A.y;A.y=top0}if(B.y>bot0-B.p.h){A.y-=B.y-bot0+B.p.h;B.y=bot0-B.p.h}}}}
+  for(const o of q){const p=o.p;if(p.x==null){p.x=o.x;p.y=o.y}p.x+=(o.x-p.x)*.18;p.y+=(o.y-p.y)*.18;p.b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`}
+}
+const order=o=>o.p.pos[1];
+(function tick(){if(cur&&!busy)place();requestAnimationFrame(tick)})();
+async function show(k,{back=false,from=null}={}){
+  if(busy||k===cur)return false;busy=true;
+  const n=scene(k),o=cur&&scenes[cur],wait=from&&setTimeout(()=>from.classList.add('wait'),150);
+  await ready(n.v);
+  try{n.v.currentTime=0}catch(e){}
+  try{await n.v.play()}catch(e){if(e.name==='NotAllowedError')$('start').hidden=false}
+  clearTimeout(wait);
+  let ox=50,oy=50;if(from){const r=from.getBoundingClientRect();ox=(r.left+26)/innerWidth*100;oy=(r.top+r.height/2)/innerHeight*100}
+  pinsBox.classList.add('off');
+  n.d.style.visibility='visible';
+  if(o){
+    n.d.style.zIndex=2;o.d.style.zIndex=1;
+    const ms=calm?250:950,e='cubic-bezier(.45,0,.2,1)';
+    if(!calm){o.d.style.transformOrigin=ox+'% '+oy+'%';o.d.animate([{transform:'scale(1)'},{transform:back?'scale(1)':'scale(1.7)'}],{duration:ms,easing:e});
+      n.d.animate([{transform:back?'scale(1.25)':'scale(1.06)'},{transform:'scale(1)'}],{duration:ms,easing:e})}
+    const a=n.d.animate([{opacity:0},{opacity:0,offset:back?0:.25},{opacity:1}],{duration:ms,easing:'ease-in-out'});
+    $('name').animate([{opacity:1},{opacity:0},{opacity:0},{opacity:1}],{duration:ms});setTimeout(()=>$('name').textContent=PLACES[k].t,ms/2);
+    await Promise.race([a.finished,new Promise(r=>setTimeout(r,ms+400))]);
+    o.d.style.opacity=0;o.d.style.visibility='hidden';o.v.pause();
+  }else $('name').textContent=PLACES[k].t;
+  n.d.style.opacity=1;cur=k;document.title=PLACES[k].t+' · Дубай';
+  if(!seen.includes(k))seen.push(k);
+  $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Здравствуйте! Прошёл по квартире в Дубае. Сейчас смотрю: '+PLACES[k].t+'. Расскажите подробнее.');
+  drawPins(k);pinsBox.classList.remove('off');busy=false;
+  // соседние места грузим заранее, лишние убираем
+  const st=history.state,prev=st&&st.path&&st.path.at(-2),near=new Set([k,prev,...PLACES[k].p.map(p=>p[0])]);
+  for(const s in scenes)if(!near.has(s))drop(s);
+  for(const s of near)if(s)scene(s);
+  return true;
+}
+function bar(){const p=history.state?.path||[],b=$('back');b.hidden=p.length<2;if(p.length>1)b.querySelector('span').innerHTML='Назад<em>: '+PLACES[p.at(-2)].t+'</em>'}
+async function visit(k,from){
+  if(busy||k===cur)return;const path=[...(history.state?.path||[]),k];
+  if(await show(k,{from})){$('hint').hidden=true;history.pushState({path},'','#'+k);bar();const prev=path.at(-2);if(prev)scene(prev)}
+}
+addEventListener('popstate',async()=>{
+  $('all').classList.remove('on');
+  while(busy)await new Promise(r=>setTimeout(r,60));
+  const k=history.state?.path?.at(-1)||(PLACES[location.hash.slice(1)]?location.hash.slice(1):HOME);
+  if(!history.state)history.replaceState({path:[k]},'');
+  bar();await show(k,{back:true});
+});
+$('back').onclick=()=>{if(!busy)history.back()};
+$('open').onclick=()=>{[...$('grid').children].forEach(b=>b.classList.toggle('here',b.dataset.k===cur));$('all').classList.add('on');$('close').focus()};
+const shut=()=>{$('all').classList.remove('on');$('open').focus()};$('close').onclick=shut;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('all').classList.contains('on'))shut()});
+for(const k in PLACES){const b=document.createElement('button');b.dataset.k=k;b.innerHTML=`<img loading="lazy" alt="" src="v/${k}.jpg">`;b.append(PLACES[k].t);b.onclick=()=>{$('all').classList.remove('on');visit(k)};$('grid').append(b)}
+$('start').onclick=()=>{$('start').hidden=true;scenes[cur].v.play()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur)scenes[cur].v.play().catch(()=>{})});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{if(tall()===mode||busy)return;mode=tall();const k=cur;for(const s in scenes)drop(s);cur=null;await show(k)},200)});
+(async()=>{const h=location.hash.slice(1),k=history.state?.path?.at(-1)||(PLACES[h]?h:HOME);
+  if(!history.state?.path)history.replaceState({path:[k]},'');
+  stage.style.background=`#0d0b09 url(v/${k}.jpg) center/cover`;await show(k);stage.style.background='';bar()})();
+</script></body></html>
