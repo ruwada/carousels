@@ -139,9 +139,10 @@ let round=0;const NEAR=k=>[...(k==='dom'?['g2','g3']:[]),...PLACES[k].p.map(p=>p
 // сначала картинки соседних мест, потом их видео по одному, чтобы не мешать тому, на которое смотрят
 async function warm(){const me=++round;await nap(80);if(busy||me!==round||!PLACES[cur])return;const k=cur,P=history.state?.path||[],prev=P.at(-2),near=[...new Set([k,...NEAR(k),prev])].filter(p=>PLACES[p]);
   for(const s in scenes)if(!near.includes(s))drop(s);
-  await Promise.race([seenPic(k),nap(4000)]);near.forEach(seenPic);
+  await Promise.race([seenPic(k),nap(4000)]);for(let n=0;n<40&&me===round&&scenes[k]&&scenes[k].v.readyState<3;n++)await nap(150);if(me!==round)return;near.forEach(seenPic);thumbs();
   if(navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType||''))return;
   for(const s of near){if(s!==k)scene(s);for(let n=0;n<(s===k?240:32);n++){if(me!==round||!scenes[s])return;if(s===k?full(scenes[s].v):scenes[s].v.readyState>=4)break;await nap(250)}}}
+const thumbs=()=>document.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s;i.removeAttribute('data-s')});for(const e of['pointerdown','keydown','popstate'])addEventListener(e,thumbs,{capture:true});
 let slow=0;setInterval(()=>{const v=scenes[cur]?.v,w=busy&&!cur||v&&v.readyState<3&&$('start').hidden;slow=w?slow+1:0;$('ring').classList.toggle('on',busy&&!cur||slow>1)},200);
 function drawPins(k){
   pinsBox.textContent='';
@@ -284,7 +285,7 @@ addEventListener('popstate',async()=>{
   sheetFromState();bar();await show(k,{back:true});
 });
 $('back').onclick=()=>{if(!busy)history.back()};
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},img=k=>{const i=new Image;i.loading='lazy';i.alt='';i.src=BASE+'v/'+k+'.jpg';return i};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},img=k=>{const i=new Image;i.alt='';i.dataset.s=BASE+'t/'+k+'.webp';return i};
 for(const t in TYPES){const T=TYPES[t],d=el('div'),fl=el('div','fl');d.append(el('h3','',T.n+', '+T.m+' м²'),el('p','',T.desc),plan(t,fromSheet),el('b','','Свободны на этажах'));
   FLATS.filter(q=>q.t===t&&q.st==='free').reverse().forEach(q=>{const b=el('button','',floor(q.f));b.onclick=async()=>{await fromSheet('dom');card(q)};fl.append(b)});d.append(fl);$('types').append(d)}
 [['Комплекс',Object.keys(TEXT)],[TYPES.a.n,['g3','k3','p3','s3','d3','v3']],[TYPES.b.n,['g2','o2','k2','s2','v2']]].forEach(([n,L])=>{const d=el('div','day'),g=el('div','th');d.append(el('h3','',n));for(const k of L){const b=el('button');b.dataset.k=k;b.append(img(k),name(k));b.onclick=()=>fromSheet(k);g.append(b)}d.append(g);$('plist').append(d)});

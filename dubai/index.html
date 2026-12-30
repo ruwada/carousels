@@ -126,9 +126,10 @@ let round=0;const NEAR=k=>[...PLACES[k].p.map(p=>p[0])];
 // сначала картинки соседних мест, потом их видео по одному, чтобы не мешать тому, на которое смотрят
 async function warm(){const me=++round;await nap(80);if(busy||me!==round||!PLACES[cur])return;const k=cur,P=history.state?.path||[],prev=P.at(-2),near=[...new Set([k,...NEAR(k),prev])].filter(p=>PLACES[p]);
   for(const s in scenes)if(!near.includes(s))drop(s);
-  await Promise.race([seenPic(k),nap(4000)]);near.forEach(seenPic);
+  await Promise.race([seenPic(k),nap(4000)]);for(let n=0;n<40&&me===round&&scenes[k]&&scenes[k].v.readyState<3;n++)await nap(150);if(me!==round)return;near.forEach(seenPic);thumbs();
   if(navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType||''))return;
   for(const s of near){if(s!==k)scene(s);for(let n=0;n<(s===k?240:32);n++){if(me!==round||!scenes[s])return;if(s===k?full(scenes[s].v):scenes[s].v.readyState>=4)break;await nap(250)}}}
+const thumbs=()=>document.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s;i.removeAttribute('data-s')});for(const e of['pointerdown','keydown','popstate'])addEventListener(e,thumbs,{capture:true});
 let slow=0;setInterval(()=>{const v=scenes[cur]?.v,w=busy&&!cur||v&&v.readyState<3&&$('start').hidden;slow=w?slow+1:0;$('ring').classList.toggle('on',busy&&!cur||slow>1)},200);
 function drawPins(k){
   pinsBox.textContent='';
@@ -234,7 +235,7 @@ $('back').onclick=()=>{if(!busy)history.back()};
 $('open').onclick=()=>{[...$('grid').children].forEach(b=>b.classList.toggle('here',b.dataset.k===cur));$('all').classList.add('on');$('close').focus()};
 const shut=()=>{$('all').classList.remove('on');$('open').focus()};$('close').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('all').classList.contains('on'))shut()});
-const HOUSE=Object.keys(ROOMS);[['Дом',HOUSE],['Город',Object.keys(PLACES).filter(k=>!HOUSE.includes(k))]].forEach(([t,L])=>{const h=document.createElement('h3');h.textContent=t;$('grid').append(h);for(const k of L){const b=document.createElement('button');b.dataset.k=k;b.innerHTML=`<img loading="lazy" alt="" src="v/${k}.jpg">`;b.append(PLACES[k].t);b.onclick=()=>{$('all').classList.remove('on');visit(k)};$('grid').append(b)}});
+const HOUSE=Object.keys(ROOMS);[['Дом',HOUSE],['Город',Object.keys(PLACES).filter(k=>!HOUSE.includes(k))]].forEach(([t,L])=>{const h=document.createElement('h3');h.textContent=t;$('grid').append(h);for(const k of L){const b=document.createElement('button');b.dataset.k=k;b.innerHTML=`<img alt="" data-s="t/${k}.webp">`;b.append(PLACES[k].t);b.onclick=()=>{$('all').classList.remove('on');visit(k)};$('grid').append(b)}});
 $('start').onclick=()=>{$('start').hidden=true;scenes[cur]?.v.play()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scenes[cur])scenes[cur].v.play().catch(()=>{})});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{if(tall()===mode||busy)return;mode=tall();const k=cur;if(!PLACES[k]){for(const s in scenes)drop(s);return}for(const s in scenes)drop(s);cur=null;await show(k)},200)});
