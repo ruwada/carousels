@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Турция за 7 дней: пройдите тур по видео</title>
+<meta name="description" content="Стамбул, Ризе и Анталья. Пройдите по маршруту, загляните в отели и выберите номера.">
+<meta property="og:title" content="Турция за 7 дней: пройдите тур по видео">
+<meta property="og:description" content="Стамбул, Ризе и Анталья. Пройдите по маршруту, загляните в отели и выберите номера.">
+<meta property="og:image" content="https://ruwada.github.io/carousels/tur/v/uzungol.jpg">
+<meta name="theme-color" content="#0d0b09">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0d0b09;color:#fff;font:500 17px/1.3 Onest,system-ui,sans-serif;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{position:fixed;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:transform,opacity;background-size:cover}
+.scene video{width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#000a,#0000 22%,#0000 45%,#000a 72%,#000e)}
+#pins{position:fixed;inset:0;pointer-events:none;transition:opacity .25s}
+#pins.off{opacity:0}#pins.off *{pointer-events:none!important}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:11px;min-height:52px;padding:6px 20px 6px 6px;border-radius:26px;background:#14100cc9;white-space:nowrap;font-weight:600;will-change:transform}
+.pin i{width:40px;height:40px;border-radius:50%;background:#fff;position:relative;flex:none;transition:transform .2s}
+.pin i:before,.pin i:after{content:"";position:absolute;left:12px;top:18.500px;width:16px;height:3px;border-radius:2px;background:#14100c}
+.pin i:after{transform:rotate(90deg)}
+.pin:hover{background:#14100cf2}.pin:hover i{transform:scale(1.1)}
+.pin.wait i:before,.pin.wait i:after{display:none}
+.pin.wait i{background:conic-gradient(#fff 25%,#fff5 0);animation:sp .8s linear infinite;-webkit-mask:radial-gradient(#0000 11px,#000 12px)}
+@keyframes sp{to{transform:rotate(1turn)}}
+.top{position:fixed;left:0;right:0;top:0;padding:max(20px,env(safe-area-inset-top)) 32px 0;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.top>*{pointer-events:auto}
+.b{display:flex;align-items:center;gap:10px;white-space:nowrap;min-height:48px;padding:0 20px;border-radius:24px;background:#14100cc9;font-weight:600}
+.b:hover{background:#14100cf2}
+.b svg{width:20px;height:20px;flex:none}
+#back{max-width:60vw}#back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#back[hidden]{display:flex!important;visibility:hidden}
+.bot{position:fixed;left:0;right:0;bottom:0;padding:0 32px max(28px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
+h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+#hint{margin-bottom:10px;transition:opacity .5s}
+.wa{pointer-events:auto;background:#fff;color:#14100c;min-height:54px;padding:0 26px;border-radius:27px;display:flex;align-items:center;font-weight:600;white-space:nowrap}
+.wa:hover{background:#efe7dc}
+#start{position:fixed;inset:0;margin:auto;width:max-content;height:58px;background:#fff;color:#14100c;border-radius:29px;padding:0 30px;font-weight:600}
+.grp{display:flex;gap:8px;flex:none}.top{align-items:center}.days{display:flex;gap:2px;align-items:center;background:#14100cc9;border-radius:24px;padding:4px;max-width:440px}
+.days span{padding:0 6px 0 14px;font-weight:600}.days button{min-width:42px;height:40px;border-radius:20px;font-weight:600}
+.days button:hover{background:#ffffff29}.days button[aria-current=true]{background:#fff;color:#14100c}
+.bot{align-items:flex-end}#info{max-width:640px}#meta{font-weight:600;margin-bottom:8px}h1{font-size:clamp(30px,3.7vw,60px)}
+#info p{margin-top:10px;max-width:34em;font-size:18px;line-height:1.4;text-wrap:pretty}
+.st{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-weight:600}
+#stat{display:flex;align-items:center;gap:9px}#stat:before{content:"";width:12px;height:12px;border-radius:50%;background:#5fd38a;flex:none}
+#stat.self:before{background:none;box-shadow:inset 0 0 0 2.5px #fff}#stat.add:before{background:#ffc44d}
+.pick{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:22px;background:#ffffff2e;font-weight:600}.pick:hover{background:#ffffff4a}.pick[aria-pressed=true]{background:#5fd38a;color:#0c2114}
+.go{display:flex;flex-direction:column;align-items:stretch;gap:10px;pointer-events:auto;flex:none}
+.go>*{min-height:54px;padding:0 26px;border-radius:27px;display:flex;align-items:center;justify-content:center;font-weight:600;white-space:nowrap}
+#next{background:#fff;color:#14100c;gap:10px}#next:hover{background:#efe7dc}#next em{font-style:normal}#next svg{width:19px;height:19px;flex:none}
+.wa,.wa:hover{background:#1f8f4e;color:#fff}.wa:hover{background:#197a42}
+.sheet{position:fixed;inset:0;background:#f4efe6;color:#1c1712;overflow:auto;padding:0 40px;visibility:hidden;opacity:0;transition:.25s;overscroll-behavior:contain}
+.sheet.on{visibility:visible;opacity:1}.sheet :focus-visible{outline-color:#1c1712}
+.sheet>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.sheet header{position:sticky;top:0;z-index:2;background:#f4efe6;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 0 12px}
+.sheet h2{font-size:34px;font-weight:600;letter-spacing:-.02em}.sheet h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.sheet .x{min-height:46px;padding:0 20px;border-radius:23px;background:#1c1712;color:#fff;font-weight:600}
+.lead{margin-bottom:20px!important;line-height:1.45}
+#map{display:block;width:100%;max-width:860px;height:auto;margin:0 auto 10px}#map .c{fill:#e2d8c6}#map .r{fill:none;stroke:#1f6f58;stroke-width:4;stroke-dasharray:3 10;stroke-linecap:round}
+#map g{cursor:pointer}#map circle{fill:#1f6f58}#map .h{fill:#0000}#map text{font:600 25px Onest,system-ui,sans-serif;fill:#1c1712}
+.day{display:grid;grid-template-columns:270px 1fr;gap:28px;padding:24px 0;border-top:1px solid #d8ccb8}.day p{margin-top:6px;line-height:1.4}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px}.th button{text-align:left;font-weight:600;font-size:15px;line-height:1.25;display:block}
+.sheet img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.th img{margin-bottom:7px}.th button:hover img,.room .im:hover img{filter:brightness(1.12)}.th .here img{outline:3px solid #1f6f58;outline-offset:2px}
+.hotel{display:grid;grid-template-columns:330px 1fr;gap:30px;padding:26px 0;border-top:1px solid #d8ccb8}.hotel .sub{margin:4px 0 12px}.sheet .big,.sheet .im,.th button{padding:0}.sheet ul{padding:0;list-style:none}.sheet li{position:relative;padding:5px 0 5px 20px;line-height:1.4}.sheet li:before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:#1f6f58}
+.hotel .big{margin-bottom:14px;width:100%;display:block}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:22px 18px;align-items:start}.room .im{display:block;width:100%;position:relative}.room .im span{position:absolute;left:8px;bottom:8px;background:#14100cd9;color:#fff;border-radius:15px;padding:5px 12px;font-weight:600;font-size:14px}
+.room b{display:block;font-weight:600;font-size:18px;margin-top:10px}.room p{margin:4px 0 10px;font-size:16px;line-height:1.4}.room .pr{font-weight:600}
+.ch{min-height:44px;width:100%;border-radius:22px;background:#e2d8c6;font-weight:600}.ch:hover{background:#d8ccb8}.ch[aria-pressed=true]{background:#1f6f58;color:#fff}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:30px 36px;padding-top:22px;border-top:1px solid #d8ccb8}.terms h3{margin-bottom:8px}
+.ex label{display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer;line-height:1.3}.ex input{width:24px;height:24px;accent-color:#1f6f58;flex:none;margin:0}
+.sum{position:sticky;bottom:0;background:#f4efe6;border-top:1px solid #d8ccb8;padding:14px 0 max(14px,env(safe-area-inset-bottom));margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.sum p{line-height:1.35;flex:1 1 260px}.sum .wa{min-height:50px;flex:0 0 auto}
+#daysList{padding-bottom:40px}
+[hidden]{display:none!important}#back em{font-style:normal}
+@media(max-width:700px),(orientation:portrait){
+ .b{min-height:46px;padding:0 13px;font-size:15px}.grp{gap:6px}#back span{display:none}#back{padding:0 12px}
+ .top{flex-wrap:wrap;padding:max(14px,env(safe-area-inset-top)) 12px 0;gap:6px}.days{order:3;flex-basis:100%;max-width:none}.days button{flex:1;min-width:0}
+ .bot{padding:0 16px max(16px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:12px}
+ h1{font-size:30px}#info p{font-size:16px;margin-top:6px}.go{flex-direction:row}.go>*{min-height:50px;padding:4px 16px}.go #next{flex:1;min-width:0}.go #next span{white-space:normal;line-height:1.15;text-align:left;text-wrap:balance}
+ .pin{min-height:46px;gap:9px;padding:4px 14px 4px 4px;font-size:15px}.pin i{width:38px;height:38px}.pin i:before,.pin i:after{left:11px;top:17.5px}
+ .sheet{padding-left:16px;padding-right:16px}.sheet h2{font-size:25px}.th{grid-template-columns:1fr 1fr;gap:14px 10px}.day{grid-template-columns:1fr;gap:12px}
+ .hotel{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}.terms{grid-template-columns:1fr}.sum{padding:12px 0 max(12px,env(safe-area-inset-bottom));gap:8px}.sum p{flex-basis:100%;font-size:15px}.sum .wa{flex:1;justify-content:center}.sum.none p{display:none}.go #next em{display:none}
+}
+@media(max-height:480px){.bot{flex-direction:row;align-items:flex-end;padding-bottom:12px}h1{font-size:26px}#info p{display:none}.top{padding-top:10px;flex-wrap:nowrap}.days{order:0;flex-basis:auto}}
+
+</style></head><body>
+<div id="stage"></div><div class="shade"></div><div id="pins"></div>
+<div class="top"><button class="b" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
+<nav class="days" id="days" aria-label="Дни тура"><span>День</span></nav>
+<div class="grp"><button class="b" data-sheet="route">Маршрут</button><button class="b" data-sheet="hotels">Отели</button><button class="b" data-sheet="terms">Условия</button></div></div>
+<div class="bot"><div id="info"><div id="meta"></div><h1 id="name"></h1><p id="text"></p><div class="st"><span id="stat"></span><button class="pick" id="pick" hidden></button></div></div>
+<div class="go"><button id="next"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button><a class="wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
+<section class="sheet" id="route" role="dialog" aria-label="Маршрут"><header><h2>Маршрут по дням</h2><button class="x">Закрыть</button></header>
+<svg id="map" viewBox="0 0 1000 453"><path class="c" d="M29 154L17 156L14 154L17 150L24 147L26 147L29 151L29 154ZM822 61L825 62L832 64L836 66L838 66L843 62L851 62L858 63L861 63L865 65L871 66L873 64L876 58L877 57L878 56L882 56L886 56L887 57L889 62L893 64L901 72L906 75L907 76L905 78L906 80L908 82L912 83L916 83L919 84L920 85L920 87L920 88L921 91L924 95L928 98L930 100L933 110L935 115L934 119L932 124L927 131L928 133L929 136L929 139L933 147L934 152L933 153L932 154L938 158L946 161L949 162L958 160L964 160L969 163L978 170L986 180L988 183L989 184L991 186L989 186L986 184L979 178L975 181L972 185L969 201L966 203L961 203L955 202L951 203L950 204L951 206L952 208L953 212L953 215L955 217L958 219L958 222L958 225L957 228L956 229L958 233L961 238L963 240L962 248L963 252L964 258L964 267L964 269L965 270L968 270L971 271L972 272L972 273L968 278L968 280L967 285L966 287L963 292L961 296L960 300L960 302L966 302L969 305L978 311L979 313L977 316L977 318L978 319L978 322L978 326L978 330L980 331L985 335L989 340L990 341L988 345L988 348L988 349L986 348L983 347L980 347L978 348L974 351L969 355L966 358L963 360L962 360L960 358L959 355L960 345L959 342L957 340L955 339L952 338L950 338L946 341L941 344L933 344L927 343L924 343L914 338L911 338L907 336L903 335L895 338L891 337L886 335L885 335L879 342L870 350L865 351L863 344L861 341L860 340L857 339L856 340L850 345L841 348L834 350L822 353L813 354L809 354L801 353L794 351L787 352L781 352L768 358L746 369L729 375L719 377L712 379L699 379L689 378L682 378L678 377L672 372L665 367L663 366L658 365L653 365L638 371L633 373L629 375L619 379L614 381L609 381L601 380L595 381L591 377L589 374L580 372L574 371L573 373L571 377L569 390L568 393L574 405L573 407L570 408L565 408L562 409L560 411L559 422L554 424L551 426L549 432L547 432L539 428L535 427L539 422L535 412L531 402L535 396L542 389L550 380L550 375L550 371L548 368L543 364L536 368L531 373L527 373L523 376L522 381L517 384L510 385L499 382L487 376L480 371L475 370L469 372L454 384L440 400L436 403L423 410L414 413L410 412L393 415L384 416L377 420L364 416L356 410L351 405L343 393L338 388L325 383L304 371L298 370L283 368L268 367L264 371L263 389L260 393L259 402L258 405L254 407L250 404L246 402L239 406L224 411L219 412L201 406L195 401L191 397L190 389L187 384L187 381L186 378L182 377L178 379L174 379L169 377L157 371L148 370L143 378L138 381L134 382L133 379L137 374L123 375L115 379L109 379L105 377L105 375L110 374L114 372L129 371L133 369L137 363L144 359L145 357L139 357L116 358L99 357L98 360L95 360L94 353L97 350L100 351L109 348L108 343L102 339L101 337L96 336L93 333L92 327L89 320L85 316L86 314L93 312L95 302L93 295L90 295L79 290L75 290L72 285L65 281L62 283L60 284L57 284L53 280L48 278L45 276L48 270L52 270L53 265L50 258L50 253L53 252L57 253L61 258L62 263L61 267L63 271L65 272L66 268L68 267L70 269L75 270L87 267L89 265L80 265L77 263L73 258L71 253L71 251L70 248L71 246L77 244L82 236L80 234L78 233L75 234L72 231L72 228L74 225L74 221L67 212L65 210L67 207L72 201L77 195L76 193L73 192L55 195L48 197L36 198L35 195L36 191L39 186L38 171L40 163L47 161L55 150L68 136L82 136L88 133L96 132L98 135L99 138L106 141L119 141L122 139L125 137L119 131L121 129L126 128L132 130L132 132L131 134L129 137L131 138L147 136L165 138L170 137L184 137L186 134L182 132L178 131L176 129L173 127L181 121L186 119L210 115L227 113L227 112L224 112L202 109L197 106L190 100L188 98L186 95L187 89L188 84L191 81L200 80L231 85L252 82L276 90L299 88L303 85L309 74L341 56L352 46L364 41L385 35L402 27L407 26L449 30L477 31L490 23L498 26L497 28L496 31L496 35L501 42L505 46L518 53L537 47L540 48L543 49L550 67L555 73L561 77L567 78L571 74L574 72L580 71L591 77L595 83L614 88L631 90L638 96L662 101L671 100L686 95L716 89L735 97L740 98L745 97L751 100L758 98L780 88L787 83L794 81L800 78L817 67L822 61ZM133 30L132 37L135 46L143 58L150 64L181 79L187 80L185 86L183 92L181 95L172 97L148 91L141 90L137 92L129 96L120 95L107 97L104 106L95 117L80 125L70 129L55 145L47 155L44 156L41 158L42 153L44 149L44 146L44 142L49 137L53 133L67 126L71 121L60 121L49 122L42 121L36 122L34 117L33 114L34 113L36 113L40 107L43 104L48 99L49 96L49 93L48 91L47 89L47 86L48 79L58 72L61 72L62 68L62 61L60 55L58 54L56 53L54 51L52 48L47 47L47 45L47 43L49 41L57 39L58 38L59 35L60 31L62 30L65 30L71 29L76 28L80 26L82 24L91 22L94 21L97 22L100 26L106 31L109 33L111 32L115 30L119 30L123 31L124 29L127 29L133 30Z"/><path class="r" d="M182 93Q470 -20 769 92Q560 330 270 365"/><g data-go="prilet"><circle class="h" cx="182" cy="94" r="60"/><circle cx="182" cy="94" r="12"/><text x="150" y="150">Стамбул, дни 1–3</text></g><g data-go="otel2"><circle class="h" cx="769" cy="93" r="60"/><circle cx="769" cy="93" r="12"/><text x="800" y="146" text-anchor="middle">Ризе, дни 3–5</text></g><g data-go="otel3"><circle class="h" cx="270" cy="365" r="60"/><circle cx="270" cy="365" r="12"/><text x="262" y="333" text-anchor="middle">Анталья, дни 5–7</text></g></svg><div id="daysList"></div></section>
+<section class="sheet" id="hotels" role="dialog" aria-label="Отели"><header><h2>Отели и номера</h2><button class="x">Закрыть</button></header><p class="lead">Нажмите на номер, чтобы зайти внутрь. Выбранные номера попадут в сообщение менеджеру.</p><div id="hotelsList"></div><div class="sum"><p></p><a class="wa" target="_blank" rel="noopener">Отправить в WhatsApp</a></div></section>
+<section class="sheet" id="terms" role="dialog" aria-label="Условия"><header><h2>Что включено и условия</h2><button class="x">Закрыть</button></header><p class="lead">Это пример тура. Вместо него здесь будут ваши отели, даты, цены и условия договора.</p><div class="terms" id="termsList"></div><div class="sum"><p></p><a class="wa" target="_blank" rel="noopener">Отправить в WhatsApp</a></div></section>
+
+<button id="start" hidden>Начать путешествие</button>
+<script src="data.js"></script><script src="tour.js"></script>
+<script>
+const PHONE='';            // номер клиента для WhatsApp, только цифры
+const HOME='start',$=i=>document.getElementById(i),stage=$('stage'),pinsBox=$('pins');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tall=()=>innerWidth/innerHeight<.8;
+let mode=tall(),scenes={},cur=null,busy=false,pins=[],seen=[];
+// часы видео: кадр приходит 25-30 раз в секунду, а кнопки двигаем с частотой экрана
+const clock={off:null,last:0,at:0};
+function follow(s){if(s.fol||!s.v.requestVideoFrameCallback)return;s.fol=true;const f=(n,m)=>{if(!scenes[s.k])return;
+  if(s.k===cur||s===clock.s){const o=m.mediaTime*1000-m.expectedDisplayTime;if(clock.s!==s||clock.off===null||Math.abs(o-clock.off)>120){clock.off=o;clock.s=s}else clock.off+=(o-clock.off)*.08;clock.last=m.mediaTime;clock.at=n}s.v.requestVideoFrameCallback(f)};s.v.requestVideoFrameCallback(f)}
+function vtime(now){const v=scenes[cur].v,d=v.duration||1;if(clock.s!==scenes[cur]||clock.off===null)return v.currentTime;
+  let t=(now+clock.off)/1000;t=Math.min(t,clock.last+.15);return t>=d?t-d:Math.max(0,t)}
+const cr=(p,c,t)=>{const n=p.length/2,i=Math.min(n-1,Math.floor(t)),f=Math.min(1,t-i),g=j=>p[2*Math.max(0,Math.min(n-1,j))+c],a=g(i-1),b=g(i),q=g(i+1),e=g(i+2);return b+.5*f*(q-a+f*(2*a-5*b+4*q-e+f*(3*(b-q)+e-a)))};
+const src=k=>(mode?'m/':'v/')+k+'.mp4';
+function scene(k){
+  if(scenes[k])return scenes[k];
+  const d=document.createElement('div');d.className='scene';
+  const v=document.createElement('video');
+  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=src(k);
+  d.append(v);stage.append(d);const s=scenes[k]={d,v,k};follow(s);return s;
+}
+function drop(k){const s=scenes[k];if(!s)return;delete scenes[k];s.v.pause();s.v.removeAttribute('src');s.v.load();s.d.remove()}
+const ready=v=>new Promise(r=>{if(v.readyState>=3)return r();const f=()=>{clearTimeout(t);r()};v.addEventListener('canplay',f,{once:true});const t=setTimeout(f,12000)});
+function drawPins(k){
+  pinsBox.textContent='';
+  pins=PLACES[k].p.map(([to,label,pos,jump])=>{
+    const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i>';b.append(label);
+    b.onclick=()=>visit(to,b);pinsBox.append(b);return{b,pos,to,jump,w:b.offsetWidth,h:b.offsetHeight}});
+  place();
+}
+// кнопки держатся за свои места в кадре, пока видео идёт
+let tPrev=0;
+function place(now=performance.now()){
+  if(!PLACES[cur])return;const v=scenes[cur].v,W=innerWidth,H=innerHeight,P=PLACES[cur];
+  const ar=16/9,sc=mode?Math.max(H,W*16/9):Math.max(H,W/ar),vw=sc*ar;            // высота и ширина полного кадра на экране
+  const left=mode?W/2-P.fx*vw:(W-vw)/2,top=(H-sc)/2;
+  const t=vtime(now)*10,k=1-Math.exp(-Math.min(100,now-tPrev)/220),r=mode?19:20,small=W<=700||mode;
+  const top0=topH+14,bot0=H-botH-12;
+  const q=pins.map(p=>{const x=left+vw*cr(p.pos,0,t)/100-r-6,y=top+sc*cr(p.pos,1,t)/100-p.h/2,X=Math.max(12,Math.min(W-p.w-12,x)),Y=Math.max(top0,Math.min(bot0-p.h,y));
+    if(p.jump){const n=p.pos.length/2-1,w=(t-(n-10))/10;p.b.style.opacity=w>0?Math.min(1,Math.abs(2*w-1)*1.6-.3):Math.min(1,.5+t/6)}
+    return{p,X,Y,x:Math.max(12,Math.min(W-p.w-12,x)),y:Math.max(top0,Math.min(bot0-p.h,y))}});
+  // не даём кнопкам налезать друг на друга
+  const s=pins.length>1?[...q].sort((a,b)=>order(a)-order(b)):q;
+  for(let n=0;n<3;n++)for(let a=0;a<s.length;a++)for(let b=a+1;b<s.length;b++){const A=s[a],B=s[b];
+    if(A.x<B.x+B.p.w+10&&B.x<A.x+A.p.w+10){const need=A.p.h+10-(B.y-A.y);if(need>0){A.y-=need/2;B.y+=need/2;if(A.y<top0){B.y+=top0-A.y;A.y=top0}if(B.y>bot0-B.p.h){A.y-=B.y-bot0+B.p.h;B.y=bot0-B.p.h}}}}
+  tPrev=now;
+  // само место точно следует за кадром, сглаживаем только расхождение кнопок между собой
+  for(const o of q){const p=o.p,dy=o.y-o.Y;p.dy=p.dy==null?dy:p.dy+(dy-p.dy)*k;p.b.style.transform=`translate3d(${o.X.toFixed(2)}px,${(o.Y+p.dy).toFixed(2)}px,0)`}
+}
+const order=o=>o.p.pos[1];
+(function tick(n){if(cur&&!busy)place(n);requestAnimationFrame(tick)})(performance.now());
+const name=k=>PLACES[k].t,known=k=>!!PLACES[k];
+let botH=200,topH=80;const rooms={},extra={};
+const hotelOf=k=>HOTELS.find(h=>h.rooms.includes(k));
+const after=k=>AFTER[k]||ORDER[ORDER.indexOf(k)+1];
+function measure(){botH=document.querySelector('.bot').offsetHeight;topH=document.querySelector('.top').offsetHeight}
+function label(k){const[d,city,text,st,note]=TEXT[k],n=after(k),h=hotelOf(k);
+  $('meta').textContent=(d?'День '+d+'. ':'')+city;$('name').textContent=name(k);$('text').textContent=text;$('stat').textContent=note;$('stat').className=st;
+  $('pick').hidden=!h;paintPick(k);
+  $('next').firstElementChild.innerHTML=k==='start'?'Начать<em> с первого дня</em>':n?'<em>Дальше: </em>'+name(n):'Пройти ещё раз';$('next').onclick=()=>visit(n||'start');
+  [...$('days').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-current',i+1===d));measure()}
+function paintPick(k){const h=hotelOf(k);if(!h)return;const on=rooms[h.id]===k;$('pick').setAttribute('aria-pressed',on);$('pick').textContent=on?'Номер выбран':'Выбрать этот номер'}
+function choose(k){const h=hotelOf(k);if(rooms[h.id]===k)delete rooms[h.id];else rooms[h.id]=k;paintPick(cur);document.querySelectorAll('.ch').forEach(b=>{const on=Object.values(rooms).includes(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'Выбран':'Выбрать'});wa()}
+$('pick').onclick=()=>choose(cur);
+function wa(){const r=HOTELS.filter(h=>rooms[h.id]).map(h=>h.t+': '+name(rooms[h.id]).toLowerCase()),e=EXTRA.filter(x=>extra[x[0]]).map(x=>x[1]),
+  t='Здравствуйте! Посмотрел тур «Турция за 7 дней».'+(r.length?'\nНомера:\n'+r.join('\n'):'')+(e.length?'\nХочу добавить:\n'+e.join('\n'):'')+'\nПодскажите даты и стоимость.';
+  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t));
+  const s=[...r,...e].join('. ');document.querySelectorAll('.sum').forEach(e=>e.classList.toggle('none',!s));document.querySelectorAll('.sum p').forEach(p=>p.textContent=s?'Ваш выбор. '+s+'.':'Пока ничего не выбрано. Можно написать и так, менеджер поможет.')}
+
+async function show(k,{back=false,from=null}={}){
+  if(busy||k===cur)return false;
+  busy=true;
+  const n=scene(k),o=cur&&scenes[cur],wait=from&&setTimeout(()=>from.classList.add('wait'),150);
+  await ready(n.v);
+  try{n.v.currentTime=0}catch(e){}
+  try{await n.v.play()}catch(e){if(e.name==='NotAllowedError')$('start').hidden=false}
+  clearTimeout(wait);
+  let ox=50,oy=50;if(from){const r=from.getBoundingClientRect();ox=(r.left+26)/innerWidth*100;oy=(r.top+r.height/2)/innerHeight*100}
+  pinsBox.classList.add('off');
+  n.d.style.visibility='visible';
+  if(o){
+    n.d.style.zIndex=2;o.d.style.zIndex=1;
+    const ms=calm?250:950,e='cubic-bezier(.45,0,.2,1)';
+    if(!calm){o.d.style.transformOrigin=ox+'% '+oy+'%';o.d.animate([{transform:'scale(1)'},{transform:back?'scale(1)':'scale(1.7)'}],{duration:ms,easing:e});
+      n.d.animate([{transform:back?'scale(1.25)':'scale(1.06)'},{transform:'scale(1)'}],{duration:ms,easing:e})}
+    const a=n.d.animate([{opacity:0},{opacity:0,offset:back?0:.25},{opacity:1}],{duration:ms,easing:'ease-in-out'});
+    $('info').animate([{opacity:1},{opacity:0},{opacity:0},{opacity:1}],{duration:ms});setTimeout(()=>label(k),ms/2);
+    await Promise.race([a.finished,new Promise(r=>setTimeout(r,ms+400))]);
+    o.d.style.opacity=0;o.d.style.visibility='hidden';o.v.pause();
+  }else label(k);
+  n.d.style.opacity=1;cur=k;document.title=PLACES[k].t+' · Турция за 7 дней';
+  if(!seen.includes(k))seen.push(k);
+  wa();
+  drawPins(k);pinsBox.classList.remove('off');busy=false;
+  // соседние места грузим заранее, лишние убираем
+  const st=history.state,prev=st&&st.path&&st.path.at(-2),near=new Set([k,prev,...PLACES[k].p.map(p=>p[0])].filter(p=>PLACES[p]));
+  for(const s in scenes)if(!near.has(s))drop(s);
+  for(const s of near)if(s)scene(s);
+  return true;
+}
+function bar(){const p=history.state?.path||[],b=$('back');b.hidden=p.length<2;if(p.length>1)b.querySelector('span').innerHTML='Назад<em>: '+name(p.at(-2))+'</em>'}
+async function visit(k,from,replace){
+  if(busy||k===cur&&!replace)return;const path=[...(history.state?.path||[])];if(k!==path.at(-1))path.push(k);
+  if(k===cur||await show(k,{from})){history[replace?'replaceState':'pushState']({path},'','#'+k);bar();const prev=path.at(-2);if(PLACES[prev])scene(prev)}
+}
+// окна «Маршрут», «Отели», «Условия»: закрываются и кнопкой «Назад» телефона
+let opener=null;
+function sheetFromState(){const id=history.state?.sheet;document.querySelectorAll('.sheet').forEach(s=>{const on=s.id===id;if(s.classList.contains('on')===on)return;s.classList.toggle('on',on);if(on){s.scrollTop=0;s.querySelector('.x').focus()}});if(!id&&opener){opener.focus();opener=null}
+  document.querySelectorAll('.th button').forEach(b=>b.classList.toggle('here',b.dataset.k===cur))}
+document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>{if(busy)return;opener=b;history.pushState({path:history.state.path,sheet:b.dataset.sheet},'');sheetFromState()});
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>history.back());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&history.state?.sheet)history.back()});
+function fromSheet(k){if(busy)return;opener=null;document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));visit(k,null,true)}
+addEventListener('popstate',async()=>{
+  while(busy)await new Promise(r=>setTimeout(r,60));
+  const k=history.state?.path?.at(-1)||(known(location.hash.slice(1))?location.hash.slice(1):HOME);
+  if(!history.state)history.replaceState({path:[k]},'');
+  sheetFromState();bar();await show(k,{back:true});
+});
+$('back').onclick=()=>{if(!busy)history.back()};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},img=k=>{const i=new Image;i.loading='lazy';i.alt='';i.src='v/'+k+'.jpg';return i};
+const list=a=>{const u=el('ul');a.forEach(x=>u.append(el('li','',x)));return u};
+DAYS.forEach(([city,sum,L],i)=>{
+  const n=el('button','',i+1);n.setAttribute('aria-label','День '+(i+1)+', '+city);n.onclick=()=>visit(L[0]);$('days').append(n);
+  const d=el('div','day'),t=el('div'),g=el('div','th');t.append(el('h3','','День '+(i+1)+'. '+city),el('p','',sum));
+  for(const k of L){const b=el('button');b.dataset.k=k;b.append(img(k),name(k));b.onclick=()=>fromSheet(k);g.append(b)}d.append(t,g);$('daysList').append(d)});
+document.querySelectorAll('#map g').forEach(g=>{g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label',g.textContent);g.onclick=()=>fromSheet(g.dataset.go);g.onkeydown=e=>{if(e.key==='Enter')g.onclick()}});
+HOTELS.forEach(h=>{const w=el('div','hotel'),a=el('div'),r=el('div','rooms'),big=el('button','big');big.append(img(h.img));big.setAttribute('aria-label','Посмотреть: '+h.t);big.onclick=()=>fromSheet(h.img);a.append(big,el('h3','',h.t),el('p','sub',h.sub),list(h.f));
+  for(const k of h.rooms){const c=el('div','room'),b=el('button','im'),s=el('button','ch','Выбрать');b.append(img(k),el('span','','Зайти в номер'));b.setAttribute('aria-label','Зайти: '+name(k));b.onclick=()=>fromSheet(k);s.dataset.k=k;s.setAttribute('aria-pressed',false);s.onclick=()=>choose(k);const p=el('p','',TEXT[k][2]+' ');p.append(el('span','pr',TEXT[k][4]+'.'));c.append(b,el('b','',name(k)),p,s);r.append(c)}w.append(a,r);$('hotelsList').append(w)});
+TERMS.forEach(([t,L],i)=>{const d=el('div');d.append(el('h3','',t),list(L));$('termsList').append(d);
+  if(i===1){const e=el('div','ex');e.append(el('h3','','Можно добавить'));for(const[id,x]of EXTRA){const l=el('label'),c=el('input');c.type='checkbox';c.onchange=()=>{extra[id]=c.checked;wa()};l.append(c,x);e.append(l)}$('termsList').append(e)}});
+$('start').onclick=()=>{$('start').hidden=true;scenes[cur]?.v.play()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scenes[cur])scenes[cur].v.play().catch(()=>{})});
+document.fonts?.ready.then(()=>{measure();pins.forEach(p=>{p.w=p.b.offsetWidth;p.h=p.b.offsetHeight})});
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{measure();if(tall()===mode||busy)return;mode=tall();const k=cur;for(const s in scenes)drop(s);cur=null;await show(k)},200)});
+(async()=>{const h=location.hash.slice(1),k=history.state?.path?.at(-1)||(known(h)?h:HOME);
+  if(!history.state?.path)history.replaceState({path:[k]},'');
+  if(PLACES[k])stage.style.background=`#0d0b09 url(v/${k}.jpg) center/cover`;await show(k);stage.style.background='';bar();sheetFromState()})();
+</script></body></html>
