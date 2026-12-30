@@ -67,6 +67,7 @@ h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-sp
 #load3{position:absolute;inset:0;margin:auto;height:24px;text-align:center;color:#1b1612;font-weight:600}
 .grp{display:flex;gap:10px}.grp .b{gap:0}.b[aria-pressed=true]{background:#fff;color:#14100c}
 #grid h3{grid-column:1/-1;font-size:20px;font-weight:600}
+#toast{position:fixed;left:16px;right:16px;top:96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);padding:13px 22px;border-radius:24px;background:#fff;color:#14100c;font-weight:600;box-shadow:0 6px 24px #0005;opacity:0;visibility:hidden;transition:.25s;z-index:9;text-align:center}#toast.on{opacity:1;visibility:visible}
 [hidden]{display:none!important}#back em{font-style:normal}
 @media(max-width:700px),(orientation:portrait){
  body{font-size:16px}#back span{display:none}#back{padding:0 14px}.grp{gap:7px}.b{font-size:15px;padding:0 14px}.wide{display:none}.grp u{display:inline-block}.grp u::first-letter{text-transform:uppercase}.rm{font-size:13.500px;padding:0 12px;min-height:40px}
@@ -82,13 +83,18 @@ h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-sp
 <div class="grp"><button class="b" id="bPlan">План<i class="wide" style="font-style:normal">&nbsp;дома</i></button><button class="b" id="bColor"><i class="wide" style="font-style:normal">Поменять&nbsp;</i><u style="text-decoration:none">цвета</u></button><button class="b" id="open"><i class="wide" style="font-style:normal">Все&nbsp;</i><u style="text-decoration:none">места</u></button></div></div>
 <div id="paint" aria-label="Цвета"><div id="rows"></div><div class="f"><button id="reset">Сбросить</button><a href="../kvartira-bosfor/?dom=1" id="inside">Комната изнутри</a></div></div>
 <div class="bot"><div><p id="hint">Нажмите туда, куда хотите пойти</p><h1 id="name"></h1></div>
-<a class="wa" id="wa" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+<a class="wa" id="wa" target="_blank" rel="noopener">Написать в Instagram</a></div>
 <div id="all" role="dialog" aria-label="Все места"><header><h2>Куда пойдём?</h2><button class="b" id="close">Закрыть</button></header><div class="grid" id="grid"></div></div>
+<div id="toast" role="status"></div>
 <button id="start" hidden>Начать прогулку</button>
 <script src="data.js"></script>
 <script>
-const PHONE='';            // номер клиента для WhatsApp, только цифры
 const HOME='gostinaya',$=i=>document.getElementById(i),stage=$('stage'),pinsBox=$('pins');
+const IG='https://ig.me/m/islam.devai';   // куда ведёт кнопка «Написать»: чат в Instagram
+let msg='',tt;
+// Instagram не принимает готовый текст в ссылке, поэтому копируем его: человек вставляет в чат
+document.querySelectorAll('.wa').forEach(a=>{a.href=IG;a.addEventListener('click',()=>{const t=$('toast'),say=s=>{t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),7000)};
+  (navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(()=>say('Сообщение скопировано, вставьте его в чат'),()=>say('Открываем чат в Instagram'))})});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tall=()=>innerWidth/innerHeight<.8;
 let mode=tall(),scenes={},cur=null,busy=false,pins=[],seen=[];
@@ -161,7 +167,7 @@ async function show3(k){
   wa();return true}
 async function close3(){document.body.classList.remove('is3','color');$('paint').classList.remove('on');$('dom').classList.remove('on');$('bPlan').removeAttribute('aria-pressed');$('bColor').removeAttribute('aria-pressed');$('hint').hidden=true;H3?.then(h=>setTimeout(()=>{if(!$('dom').classList.contains('on'))h.close()},700))}
 function wa(){const c=Object.entries(picked).map(([g,i])=>PAINT[g][0].toLowerCase()+': '+PAINT[g][1][i][2].toLowerCase());
-  $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Здравствуйте! Посмотрел дом в Дубае.'+(PLACES[cur]?' Сейчас смотрю: '+name(cur)+'.':'')+(c.length?' Мои цвета: '+c.join(', ')+'.':'')+' Расскажите подробнее.')}
+  msg=('Здравствуйте! Посмотрел дом в Дубае.'+(PLACES[cur]?' Сейчас смотрю: '+name(cur)+'.':'')+(c.length?' Мои цвета: '+c.join(', ')+'.':'')+' Расскажите подробнее.')}
 for(const g in PAINT){const[t,L]=PAINT[g],b=document.createElement('b'),r=document.createElement('div');b.textContent=t;r.className='r';
   L.forEach(([hex,sat,n],i)=>{const e=document.createElement('button');e.title=n;e.setAttribute('aria-label',t+': '+n);e.setAttribute('aria-pressed',i===0);
     e.style.background={wall:['#eee8de','#e0cba9','#b5bf9f','#a9b9c6','#d2977b'],floor:['#b98452','#e2cdac','#a9a5a0','#855636','#4b382d'],sofa:['#d6cfc3','#7b858f','#3a4f6e','#78885a','#b5623e'],wood:['#b07c48','#b3b0ab','#7a4c33','#45403d','#96a592']}[g][i];

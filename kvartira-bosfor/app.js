@@ -197,7 +197,7 @@ $('#bStyle').onclick = () => {
     return option(s.n, Object.keys(items).every(k => pick[k] === (s.v[k] ?? 0)), i, () => { for (const k in items) pick[k] = s.v[k] ?? 0; save(); retint(); sync(); marks(); $('#bStyle').click(); }); })); pane('edit');
 };
 const shown = () => Object.keys(items).filter(k => !(k === 'sofa' && pick.sofaForm)), text = () => 'Мой вариант квартиры у Босфора:\n' + shown().map(k => items[k].n + ': ' + items[k].o[pick[k]].n.toLowerCase()).join('\n');
-$('#bMine').onclick = () => { hint(); $('#mine ul').replaceChildren(...shown().map(k => { const l = document.createElement('li'), s = document.createElement('span'); s.textContent = items[k].n; l.append(s, items[k].o[pick[k]].n); return l; })); $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(text()); $('#copy').textContent = 'Скопировать'; pane('mine'); };
+$('#bMine').onclick = () => { hint(); $('#mine ul').replaceChildren(...shown().map(k => { const l = document.createElement('li'), s = document.createElement('span'); s.textContent = items[k].n; l.append(s, items[k].o[pick[k]].n); return l; })); $('#wa').href = 'https://ig.me/m/islam.devai'; $('#wa').onclick = () => { navigator.clipboard?.writeText(text()).then(() => $('#copy').textContent = 'Скопировано', () => {}); }; $('#copy').textContent = 'Скопировать'; pane('mine'); };
 $('#copy').onclick = () => navigator.clipboard.writeText(text()).then(() => $('#copy').textContent = 'Скопировано', () => $('#copy').textContent = 'Не получилось');
 $('#reset').onclick = () => { for (const k in items) pick[k] = 0; save(); retint(); sync(); marks(); $('#bMine').click(); };
 document.querySelectorAll('.close').forEach(b => b.onclick = shut);
