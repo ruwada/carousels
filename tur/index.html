@@ -7,8 +7,12 @@
 <meta property="og:description" content="Стамбул, Ризе и Анталья. Пройдите по маршруту, загляните в отели и выберите номера.">
 <meta property="og:image" content="https://ruwada.github.io/carousels/tur/v/uzungol.jpg">
 <meta name="theme-color" content="#0d0b09">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600&display=swap">
+<link rel="preload" as="image" href="m/start.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="v/start.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../p/onest600.woff2" crossorigin>
 <style>
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(../p/onest500.woff2) format('woff2')}@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(../p/onest600.woff2) format('woff2')}
+#ring{position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#14100cb3;pointer-events:none;opacity:0;transition:opacity .25s;z-index:3}#ring.on{opacity:1}
+#ring:before{content:"";position:absolute;inset:14px;border-radius:50%;background:conic-gradient(#fff 25%,#fff4 0);animation:sp .8s linear infinite;-webkit-mask:radial-gradient(#0000 13px,#000 14px);mask:radial-gradient(#0000 13px,#000 14px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#0d0b09;color:#fff;font:500 17px/1.3 Onest,system-ui,sans-serif;overscroll-behavior:none}
 button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
@@ -89,7 +93,7 @@ h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-sp
 @media(max-height:480px){.bot{flex-direction:row;align-items:flex-end;padding-bottom:12px}h1{font-size:26px}#info p{display:none}.top{padding-top:10px;flex-wrap:nowrap}.days{order:0;flex-basis:auto}}
 
 </style></head><body>
-<div id="stage"></div><div class="shade"></div><div id="pins"></div>
+<div id="stage"></div><div id="ring" class="on" role="status" aria-label="Загружается"></div><div class="shade"></div><div id="pins"></div>
 <div class="top"><button class="b" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
 <nav class="days" id="days" aria-label="Дни тура"><span>День</span></nav>
 <div class="grp"><button class="b" data-sheet="route">Маршрут</button><button class="b" data-sheet="hotels">Отели</button><button class="b" data-sheet="terms">Условия</button></div></div>
@@ -125,11 +129,22 @@ function scene(k){
   if(scenes[k])return scenes[k];
   const d=document.createElement('div');d.className='scene';
   const v=document.createElement('video');
-  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=src(k);
+  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.poster=pic(k);v.src=src(k);
   d.append(v);stage.append(d);const s=scenes[k]={d,v,k};follow(s);return s;
 }
 function drop(k){const s=scenes[k];if(!s)return;delete scenes[k];s.v.pause();s.v.removeAttribute('src');s.v.load();s.d.remove()}
-const ready=v=>new Promise(r=>{if(v.readyState>=3)return r();const f=()=>{clearTimeout(t);r()};v.addEventListener('canplay',f,{once:true});const t=setTimeout(f,12000)});
+// первый кадр места: лёгкая картинка, по ней место открывается сразу
+const pic=k=>src(k).replace('.mp4','.webp'),pics={};
+function seenPic(k){const u=pic(k);return pics[u]||(pics[u]=new Promise(r=>{const i=new Image;i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(r,r);i.onerror=r;i.src=u}))}
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),full=v=>{try{return v.readyState>=4&&v.buffered.length&&v.buffered.end(v.buffered.length-1)>=v.duration-.6}catch(e){return false}};
+let round=0;const NEAR=k=>[...PLACES[k].p.map(p=>p[0])];
+// сначала картинки соседних мест, потом их видео по одному, чтобы не мешать тому, на которое смотрят
+async function warm(){const me=++round;await nap(80);if(busy||me!==round||!PLACES[cur])return;const k=cur,P=history.state?.path||[],prev=P.at(-2),near=[...new Set([k,...NEAR(k),prev])].filter(p=>PLACES[p]);
+  for(const s in scenes)if(!near.includes(s))drop(s);
+  await Promise.race([seenPic(k),nap(4000)]);near.forEach(seenPic);
+  if(navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType||''))return;
+  for(const s of near){if(s!==k)scene(s);for(let n=0;n<(s===k?240:32);n++){if(me!==round||!scenes[s])return;if(s===k?full(scenes[s].v):scenes[s].v.readyState>=4)break;await nap(250)}}}
+let slow=0;setInterval(()=>{const v=scenes[cur]?.v,w=busy&&!cur||v&&v.readyState<3&&$('start').hidden;slow=w?slow+1:0;$('ring').classList.toggle('on',busy&&!cur||slow>1)},200);
 function drawPins(k){
   pinsBox.textContent='';
   pins=PLACES[k].p.map(([to,label,pos,jump])=>{
@@ -180,9 +195,9 @@ async function show(k,{back=false,from=null}={}){
   if(busy||k===cur)return false;
   busy=true;
   const n=scene(k),o=cur&&scenes[cur],wait=from&&setTimeout(()=>from.classList.add('wait'),150);
-  await ready(n.v);
+  await Promise.race([seenPic(k),nap(o?2500:6000)]);
   try{n.v.currentTime=0}catch(e){}
-  try{await n.v.play()}catch(e){if(e.name==='NotAllowedError')$('start').hidden=false}
+  n.v.play().then(()=>$('start').hidden=true,e=>{if(e.name==='NotAllowedError'&&cur===k||e.name==='NotAllowedError'&&busy)$('start').hidden=false});
   clearTimeout(wait);
   let ox=50,oy=50;if(from){const r=from.getBoundingClientRect();ox=(r.left+26)/innerWidth*100;oy=(r.top+r.height/2)/innerHeight*100}
   pinsBox.classList.add('off');
@@ -201,16 +216,13 @@ async function show(k,{back=false,from=null}={}){
   if(!seen.includes(k))seen.push(k);
   wa();
   drawPins(k);pinsBox.classList.remove('off');busy=false;
-  // соседние места грузим заранее, лишние убираем
-  const st=history.state,prev=st&&st.path&&st.path.at(-2),near=new Set([k,prev,...PLACES[k].p.map(p=>p[0])].filter(p=>PLACES[p]));
-  for(const s in scenes)if(!near.has(s))drop(s);
-  for(const s of near)if(s)scene(s);
+  warm();
   return true;
 }
 function bar(){const p=history.state?.path||[],b=$('back');b.hidden=p.length<2;if(p.length>1)b.querySelector('span').innerHTML='Назад<em>: '+name(p.at(-2))+'</em>'}
 async function visit(k,from,replace){
   if(busy||k===cur&&!replace)return;const path=[...(history.state?.path||[])];if(k!==path.at(-1))path.push(k);
-  if(k===cur||await show(k,{from})){history[replace?'replaceState':'pushState']({path},'','#'+k);bar();const prev=path.at(-2);if(PLACES[prev])scene(prev)}
+  if(k===cur||await show(k,{from})){history[replace?'replaceState':'pushState']({path},'','#'+k);bar();}
 }
 // окна «Маршрут», «Отели», «Условия»: закрываются и кнопкой «Назад» телефона
 let opener=null;
@@ -245,5 +257,5 @@ document.fonts?.ready.then(()=>{measure();pins.forEach(p=>{p.w=p.b.offsetWidth;p
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{measure();if(tall()===mode||busy)return;mode=tall();const k=cur;for(const s in scenes)drop(s);cur=null;await show(k)},200)});
 (async()=>{const h=location.hash.slice(1),k=history.state?.path?.at(-1)||(known(h)?h:HOME);
   if(!history.state?.path)history.replaceState({path:[k]},'');
-  if(PLACES[k])stage.style.background=`#0d0b09 url(v/${k}.jpg) center/cover`;await show(k);stage.style.background='';bar();sheetFromState()})();
+  if(PLACES[k])stage.style.background=`#0d0b09 url(${pic(k)}) center/cover`;await show(k);stage.style.background='';bar();sheetFromState()})();
 </script></body></html>
