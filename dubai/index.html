@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Квартира в Дубае: пройдитесь сами</title>
-<meta name="description" content="Выйдите на балкон, спуститесь к воде, дойдите до фонтана. Вы сами выбираете, куда идти.">
-<meta property="og:title" content="Квартира в Дубае: пройдитесь сами">
-<meta property="og:description" content="Вы сами выбираете, куда идти: балкон, Марина, пляж, Бурдж-Халифа, фонтан.">
-<meta property="og:image" content="https://ruwada.github.io/carousels/dubai/v/marina.jpg">
+<title>Дом в Дубае: пройдитесь сами</title>
+<meta name="description" content="Пройдите по комнатам, выйдите к бассейну, доберитесь до фонтана. Вы сами выбираете, куда идти.">
+<meta property="og:title" content="Дом в Дубае: пройдитесь сами">
+<meta property="og:description" content="Комнаты, двор с бассейном, вид сверху, 3D с выбором цветов и прогулка по городу.">
+<meta property="og:image" content="https://ruwada.github.io/carousels/dubai/v/gostinaya.jpg">
 <meta name="theme-color" content="#0d0b09">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600&display=swap">
 <style>
@@ -29,11 +29,11 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 @keyframes sp{to{transform:rotate(1turn)}}
 .top{position:fixed;left:0;right:0;top:0;padding:max(20px,env(safe-area-inset-top)) 32px 0;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
 .top>*{pointer-events:auto}
-.b{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:24px;background:#14100cc9;font-weight:600}
+.b{display:flex;align-items:center;gap:10px;white-space:nowrap;min-height:48px;padding:0 20px;border-radius:24px;background:#14100cc9;font-weight:600}
 .b:hover{background:#14100cf2}
 .b svg{width:20px;height:20px;flex:none}
 #back{max-width:60vw}#back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#back[hidden]{display:flex;visibility:hidden}
+#back[hidden]{display:flex!important;visibility:hidden}
 .bot{position:fixed;left:0;right:0;bottom:0;padding:0 32px max(28px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
 h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 #hint{margin-bottom:10px;transition:opacity .5s}
@@ -49,18 +49,38 @@ h1{font-size:clamp(34px,4.600vw,76px);line-height:1.02;font-weight:600;letter-sp
 .grid button:hover img{filter:brightness(1.15)}
 .grid .here img{outline:3px solid #fff}
 #start{position:fixed;inset:0;margin:auto;width:max-content;height:58px;background:#fff;color:#14100c;border-radius:29px;padding:0 30px;font-weight:600}
-[hidden]{display:none}#back em{font-style:normal}
+#dom{position:fixed;inset:0;visibility:hidden;opacity:0;transition:opacity .6s,visibility 0s .6s;background:radial-gradient(120% 90% at 50% 40%,#d9d3c9,#aba396)}
+#dom.on{visibility:visible;opacity:1;transition:opacity .6s}
+#dom canvas{position:absolute;inset:0;touch-action:none;cursor:grab}#dom canvas:active{cursor:grabbing}
+#rooms{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}#rooms.off{opacity:0;visibility:hidden}
+.rm{position:absolute;left:0;top:0;pointer-events:auto;min-height:40px;padding:0 16px;border-radius:20px;background:#14100cd9;font-weight:600;font-size:15px;white-space:nowrap;will-change:transform}
+.rm:hover,.rm:focus-visible{background:#fff;color:#14100c}
+.is3 .shade,.is3 #pins{display:none}.is3 h1,.is3 #hint{color:#1b1612}.is3 :focus-visible{outline-color:#14100c}
+.is3 h1{font-size:clamp(26px,2.600vw,40px)}
+#paint{position:fixed;right:32px;top:92px;width:330px;background:#14100cf0;border-radius:20px;padding:20px;visibility:hidden;opacity:0;transition:.25s}
+#paint.on{visibility:visible;opacity:1}
+#paint b{display:block;font-weight:600;margin:0 0 9px}#paint .r{display:flex;gap:10px;margin-bottom:18px}
+#paint .r button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff4}
+#paint .r button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+#paint .f{display:flex;justify-content:space-between;gap:10px}#paint .f>*{min-height:44px;padding:0 16px;border-radius:22px;background:#ffffff1f;font-weight:600;font-size:15px;display:flex;align-items:center;white-space:nowrap}
+#paint .f>:hover{background:#ffffff38}
+#load3{position:absolute;inset:0;margin:auto;height:24px;text-align:center;color:#1b1612;font-weight:600}
+.grp{display:flex;gap:10px}.grp .b{gap:0}.b[aria-pressed=true]{background:#fff;color:#14100c}
+#grid h3{grid-column:1/-1;font-size:20px;font-weight:600}
+[hidden]{display:none!important}#back em{font-style:normal}
 @media(max-width:700px),(orientation:portrait){
- body{font-size:16px}#back em{display:none}.top{padding-left:14px;padding-right:14px}.b{padding:0 16px}
+ body{font-size:16px}#back span{display:none}#back{padding:0 14px}.grp{gap:7px}.b{font-size:15px;padding:0 14px}.wide{display:none}.grp u{display:inline-block}.grp u::first-letter{text-transform:uppercase}.rm{font-size:13.500px;padding:0 12px;min-height:40px}
+ #paint{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:20px 20px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom))}#paint b{margin-bottom:5px;font-size:14px}#paint .r{margin-bottom:9px;gap:12px}#paint .r button{width:40px;height:40px}.color .bot{display:none}.top{padding-left:14px;padding-right:14px}.b{padding:0 16px}
  .bot{padding:0 16px max(20px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:14px}
  .wa{justify-content:center}.pin{min-height:48px;gap:9px;padding:5px 15px 5px 5px;font-size:15px}.pin i{width:38px;height:38px}.pin i:before,.pin i:after{left:11px;top:17.500px}
  #all{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr 1fr;gap:18px 12px}
 }
 @media(max-height:480px){.bot{flex-direction:row;align-items:flex-end;padding-bottom:14px}h1{font-size:30px}#hint{display:none}.top{padding-top:12px}}
 </style></head><body>
-<div id="stage"></div><div class="shade"></div><div id="pins"></div>
+<div id="stage"></div><div id="dom"><div id="load3">Открываем дом</div><div id="rooms"></div></div><div class="shade"></div><div id="pins"></div>
 <div class="top"><button class="b" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
-<button class="b" id="open">Все места</button></div>
+<div class="grp"><button class="b" id="bPlan">План<i class="wide" style="font-style:normal">&nbsp;дома</i></button><button class="b" id="bColor"><i class="wide" style="font-style:normal">Поменять&nbsp;</i><u style="text-decoration:none">цвета</u></button><button class="b" id="open"><i class="wide" style="font-style:normal">Все&nbsp;</i><u style="text-decoration:none">места</u></button></div></div>
+<div id="paint" aria-label="Цвета"><div id="rows"></div><div class="f"><button id="reset">Сбросить</button><a href="../kvartira-bosfor/?dom=1" id="inside">Комната изнутри</a></div></div>
 <div class="bot"><div><p id="hint">Нажмите туда, куда хотите пойти</p><h1 id="name"></h1></div>
 <a class="wa" id="wa" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
 <div id="all" role="dialog" aria-label="Все места"><header><h2>Куда пойдём?</h2><button class="b" id="close">Закрыть</button></header><div class="grid" id="grid"></div></div>
@@ -72,43 +92,86 @@ const HOME='gostinaya',$=i=>document.getElementById(i),stage=$('stage'),pinsBox=
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tall=()=>innerWidth/innerHeight<.8;
 let mode=tall(),scenes={},cur=null,busy=false,pins=[],seen=[];
+// часы видео: кадр приходит 25-30 раз в секунду, а кнопки двигаем с частотой экрана
+const clock={off:null,last:0,at:0};
+function follow(s){if(s.fol||!s.v.requestVideoFrameCallback)return;s.fol=true;const f=(n,m)=>{if(!scenes[s.k])return;
+  if(s.k===cur||s===clock.s){const o=m.mediaTime*1000-m.expectedDisplayTime;if(clock.s!==s||clock.off===null||Math.abs(o-clock.off)>120){clock.off=o;clock.s=s}else clock.off+=(o-clock.off)*.08;clock.last=m.mediaTime;clock.at=n}s.v.requestVideoFrameCallback(f)};s.v.requestVideoFrameCallback(f)}
+function vtime(now){const v=scenes[cur].v,d=v.duration||1;if(clock.s!==scenes[cur]||clock.off===null)return v.currentTime;
+  let t=(now+clock.off)/1000;t=Math.min(t,clock.last+.15);return t>=d?t-d:Math.max(0,t)}
+const cr=(p,c,t)=>{const n=p.length/2,i=Math.min(n-1,Math.floor(t)),f=Math.min(1,t-i),g=j=>p[2*Math.max(0,Math.min(n-1,j))+c],a=g(i-1),b=g(i),q=g(i+1),e=g(i+2);return b+.5*f*(q-a+f*(2*a-5*b+4*q-e+f*(3*(b-q)+e-a)))};
 const src=k=>(mode?'m/':'v/')+k+'.mp4';
 function scene(k){
   if(scenes[k])return scenes[k];
   const d=document.createElement('div');d.className='scene';
   const v=document.createElement('video');
   v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src=src(k);
-  d.append(v);stage.append(d);return scenes[k]={d,v};
+  d.append(v);stage.append(d);const s=scenes[k]={d,v,k};follow(s);return s;
 }
 function drop(k){const s=scenes[k];if(!s)return;delete scenes[k];s.v.pause();s.v.removeAttribute('src');s.v.load();s.d.remove()}
 const ready=v=>new Promise(r=>{if(v.readyState>=3)return r();const f=()=>{clearTimeout(t);r()};v.addEventListener('canplay',f,{once:true});const t=setTimeout(f,12000)});
 function drawPins(k){
   pinsBox.textContent='';
-  pins=PLACES[k].p.map(([to,label,pos])=>{
+  pins=PLACES[k].p.map(([to,label,pos,jump])=>{
     const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i>';b.append(label);
-    b.onclick=()=>visit(to,b);pinsBox.append(b);return{b,pos,to,w:b.offsetWidth,h:b.offsetHeight}});
+    b.onclick=()=>visit(to,b);pinsBox.append(b);return{b,pos,to,jump,w:b.offsetWidth,h:b.offsetHeight}});
   place();
 }
 // кнопки держатся за свои места в кадре, пока видео идёт
-function place(){
-  if(!cur)return;const v=scenes[cur].v,W=innerWidth,H=innerHeight,P=PLACES[cur];
+let tPrev=0;
+function place(now=performance.now()){
+  if(!PLACES[cur])return;const v=scenes[cur].v,W=innerWidth,H=innerHeight,P=PLACES[cur];
   const ar=16/9,sc=mode?Math.max(H,W*16/9):Math.max(H,W/ar),vw=sc*ar;            // высота и ширина полного кадра на экране
   const left=mode?W/2-P.fx*vw:(W-vw)/2,top=(H-sc)/2;
-  const t=v.currentTime*10,r=mode?19:20,small=W<=700||mode;
+  const t=vtime(now)*10,k=1-Math.exp(-Math.min(100,now-tPrev)/220),r=mode?19:20,small=W<=700||mode;
   const top0=small?84:92,bot0=H-(H<480?84:small?($('hint').hidden?150:176):150);
-  const q=pins.map(p=>{const n=p.pos.length/2,i=Math.min(n-1,Math.floor(t)),j=Math.min(n-1,i+1),f=Math.min(1,t-i);
-    let x=left+vw*(p.pos[2*i]*(1-f)+p.pos[2*j]*f)/100-r-6,y=top+sc*(p.pos[2*i+1]*(1-f)+p.pos[2*j+1]*f)/100-p.h/2;
-    return{p,x:Math.max(12,Math.min(W-p.w-12,x)),y:Math.max(top0,Math.min(bot0-p.h,y))}});
+  const q=pins.map(p=>{const x=left+vw*cr(p.pos,0,t)/100-r-6,y=top+sc*cr(p.pos,1,t)/100-p.h/2,X=Math.max(12,Math.min(W-p.w-12,x)),Y=Math.max(top0,Math.min(bot0-p.h,y));
+    if(p.jump){const n=p.pos.length/2-1,w=(t-(n-10))/10;p.b.style.opacity=w>0?Math.min(1,Math.abs(2*w-1)*1.6-.3):Math.min(1,.5+t/6)}
+    return{p,X,Y,x:Math.max(12,Math.min(W-p.w-12,x)),y:Math.max(top0,Math.min(bot0-p.h,y))}});
   // не даём кнопкам налезать друг на друга
   const s=pins.length>1?[...q].sort((a,b)=>order(a)-order(b)):q;
   for(let n=0;n<3;n++)for(let a=0;a<s.length;a++)for(let b=a+1;b<s.length;b++){const A=s[a],B=s[b];
     if(A.x<B.x+B.p.w+10&&B.x<A.x+A.p.w+10){const need=A.p.h+10-(B.y-A.y);if(need>0){A.y-=need/2;B.y+=need/2;if(A.y<top0){B.y+=top0-A.y;A.y=top0}if(B.y>bot0-B.p.h){A.y-=B.y-bot0+B.p.h;B.y=bot0-B.p.h}}}}
-  for(const o of q){const p=o.p;if(p.x==null){p.x=o.x;p.y=o.y}p.x+=(o.x-p.x)*.18;p.y+=(o.y-p.y)*.18;p.b.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`}
+  tPrev=now;
+  // само место точно следует за кадром, сглаживаем только расхождение кнопок между собой
+  for(const o of q){const p=o.p,dy=o.y-o.Y;p.dy=p.dy==null?dy:p.dy+(dy-p.dy)*k;p.b.style.transform=`translate3d(${o.X.toFixed(2)}px,${(o.Y+p.dy).toFixed(2)}px,0)`}
 }
 const order=o=>o.p.pos[1];
-(function tick(){if(cur&&!busy)place();requestAnimationFrame(tick)})();
+(function tick(n){if(cur&&!busy)place(n);requestAnimationFrame(tick)})(performance.now());
+const name=k=>k==='plan'?'План дома':k==='color'?'Цвета дома':PLACES[k].t,known=k=>k==='plan'||k==='color'||!!PLACES[k];
+const ROOMS={gostinaya:['Гостиная',14.9,2.4],stolovaya:['Столовая',9.6,2.4],kuhnya:['Кухня',5.7,2.0],kabinet:['Кабинет',1.8,2.3],bar:['Кофе',3.9,5.4],holl:['Холл',8.6,5.9],spalnya:['Спальня',1.9,8.9],vannaya:['Ванная',6,8.7],spalnya2:['Спальня 2',8.9,9.3],krysha:['На крышу',11.35,8.7],semya:['Семейная',15.2,8.9],bassejn:['Бассейн',21.3,2.6],terrasa:['Терраса',21.4,9.2],vhod:['Вход',11.5,12.1]};
+const PAINT={wall:['Стены',[['#ffffff',1,'Белые'],['#e6cfae',.7,'Песочные'],['#b9c4a4',.5,'Оливковые'],['#a9bccb',.4,'Голубые'],['#d79a7c',.6,'Терракота']]],floor:['Полы в комнатах',[['#ffffff',1,'Дуб'],['#ffeccf',.35,'Светлые'],['#c9c5c0',0,'Серые'],['#a87650',.7,'Орех'],['#5d4a40',.5,'Тёмные']]],sofa:['Диваны',[['#ffffff',1,'Бежевые'],['#7f8b98',.2,'Серые'],['#3d5578',.3,'Синие'],['#7d8f5c',.4,'Зелёные'],['#c0673f',.4,'Терракота']]],wood:['Мебель и панели',[['#ffffff',1,'Дуб'],['#ffffff',0,'Светло-серые'],['#8e5f45',.7,'Орех'],['#4a4340',.2,'Графит'],['#9fb09a',.2,'Шалфей']]]};
+let H3=null,rooms3=[],picked={};
+function rooms(project,W,H){if(cur!=='plan'&&!opening)return;const q=rooms3.map(o=>{const[x,y]=project(o.x,.9,o.z);return{o,x:x-o.w/2,y:y-o.h/2}}).sort((a,b)=>a.y-b.y);
+  for(let n=0;n<3;n++)for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const A=q[a],B=q[b];if(A.x<B.x+B.o.w+4&&B.x<A.x+A.o.w+4){const d=A.o.h+4-Math.abs(B.y-A.y);if(d>0){const s=B.y>=A.y?1:-1;A.y-=s*d/2;B.y+=s*d/2}}}
+  for(const p of q){const o=p.o,out=p.x<-o.w||p.x>W||p.y<-o.h||p.y>H;o.b.style.visibility=out?'hidden':'';const dx=0,dy=p.y;o.b.style.transform=`translate3d(${p.x.toFixed(2)}px,${dy.toFixed(2)}px,0)`}}
+let opening=false;
+async function house(){if(H3)return H3;return H3=(async()=>{const m=await import('./dom.js');const h=await m.createHouse($('dom'),{onFrame:rooms,small:innerWidth*devicePixelRatio<1100&&(navigator.deviceMemory||4)<=4});$('dom').append($('rooms'));
+  for(const k in ROOMS){const b=document.createElement('button');b.className='rm';b.textContent=ROOMS[k][0];b.onclick=()=>dive(k);$('rooms').append(b);rooms3.push({k,b,x:ROOMS[k][1],z:ROOMS[k][2],w:b.offsetWidth,h:b.offsetHeight})}
+  $('load3').hidden=true;return h})().catch(e=>{H3=null;$('load3').textContent='Не получилось открыть. Проверьте интернет и нажмите «План» ещё раз.';throw e})}
+async function dive(k){if(busy)return;busy=true;scene(k);$('rooms').classList.add('off');await(await H3).dive(ROOMS[k][1],ROOMS[k][2]);busy=false;visit(k)}
+async function show3(k){
+  const was=cur;cur=k;document.title=name(k)+' · Дубай';$('name').textContent=name(k);
+  $('hint').hidden=false;$('hint').textContent=k==='plan'?'Вращайте дом и нажмите на комнату':'Выберите цвета и вращайте дом';
+  document.body.classList.add('is3');document.body.classList.toggle('color',k==='color');$('paint').classList.toggle('on',k==='color');
+  $('bPlan').setAttribute('aria-pressed',k==='plan');$('bColor').setAttribute('aria-pressed',k==='color');
+  const small=innerWidth<=700||tall(),pads={t:small?70:80,r:k==='color'&&!small?360:0,b:small?(k==='color'?365:150):120};
+  const already=$('dom').classList.contains('on');$('dom').classList.add('on');
+  try{const h=await house();h.pad(pads,already);if(!already)h.open();$('rooms').classList.toggle('off',k!=='plan')}catch(e){}
+  if(PLACES[was]&&scenes[was]){const o=scenes[was];setTimeout(()=>{if(cur!==was){o.d.style.opacity=0;o.d.style.visibility='hidden';o.v.pause()}},650);pinsBox.textContent='';pins=[]}
+  wa();return true}
+async function close3(){document.body.classList.remove('is3','color');$('paint').classList.remove('on');$('dom').classList.remove('on');$('bPlan').removeAttribute('aria-pressed');$('bColor').removeAttribute('aria-pressed');$('hint').hidden=true;H3?.then(h=>setTimeout(()=>{if(!$('dom').classList.contains('on'))h.close()},700))}
+function wa(){const c=Object.entries(picked).map(([g,i])=>PAINT[g][0].toLowerCase()+': '+PAINT[g][1][i][2].toLowerCase());
+  $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Здравствуйте! Посмотрел дом в Дубае.'+(PLACES[cur]?' Сейчас смотрю: '+name(cur)+'.':'')+(c.length?' Мои цвета: '+c.join(', ')+'.':'')+' Расскажите подробнее.')}
+for(const g in PAINT){const[t,L]=PAINT[g],b=document.createElement('b'),r=document.createElement('div');b.textContent=t;r.className='r';
+  L.forEach(([hex,sat,n],i)=>{const e=document.createElement('button');e.title=n;e.setAttribute('aria-label',t+': '+n);e.setAttribute('aria-pressed',i===0);
+    e.style.background={wall:['#eee8de','#e0cba9','#b5bf9f','#a9b9c6','#d2977b'],floor:['#b98452','#e2cdac','#a9a5a0','#855636','#4b382d'],sofa:['#d6cfc3','#7b858f','#3a4f6e','#78885a','#b5623e'],wood:['#b07c48','#b3b0ab','#7a4c33','#45403d','#96a592']}[g][i];
+    e.onclick=async()=>{[...r.children].forEach(x=>x.setAttribute('aria-pressed',x===e));if(i)picked[g]=i;else delete picked[g];(await house()).paint(g,hex,sat);wa()};r.append(e)});$('rows').append(b,r)}
+$('reset').onclick=()=>document.querySelectorAll('#rows .r').forEach(r=>r.firstChild.click());
+$('bPlan').onclick=()=>visit('plan');$('bColor').onclick=()=>visit('color');
 async function show(k,{back=false,from=null}={}){
-  if(busy||k===cur)return false;busy=true;
+  if(busy||k===cur)return false;
+  if(!PLACES[k]){busy=true;try{return await show3(k)}finally{busy=false}}
+  busy=true;const from3=cur&&!PLACES[cur];if(from3)cur=null;
   const n=scene(k),o=cur&&scenes[cur],wait=from&&setTimeout(()=>from.classList.add('wait'),150);
   await ready(n.v);
   try{n.v.currentTime=0}catch(e){}
@@ -127,25 +190,25 @@ async function show(k,{back=false,from=null}={}){
     await Promise.race([a.finished,new Promise(r=>setTimeout(r,ms+400))]);
     o.d.style.opacity=0;o.d.style.visibility='hidden';o.v.pause();
   }else $('name').textContent=PLACES[k].t;
-  n.d.style.opacity=1;cur=k;document.title=PLACES[k].t+' · Дубай';
+  n.d.style.opacity=1;cur=k;document.title=PLACES[k].t+' · Дубай';if(from3){for(const s in scenes)if(s!==k){scenes[s].d.style.visibility='hidden';scenes[s].d.style.opacity=0;scenes[s].v.pause()}close3()}
   if(!seen.includes(k))seen.push(k);
-  $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Здравствуйте! Прошёл по квартире в Дубае. Сейчас смотрю: '+PLACES[k].t+'. Расскажите подробнее.');
+  wa();
   drawPins(k);pinsBox.classList.remove('off');busy=false;
   // соседние места грузим заранее, лишние убираем
-  const st=history.state,prev=st&&st.path&&st.path.at(-2),near=new Set([k,prev,...PLACES[k].p.map(p=>p[0])]);
+  const st=history.state,prev=st&&st.path&&st.path.at(-2),near=new Set([k,prev,...PLACES[k].p.map(p=>p[0])].filter(p=>PLACES[p]));
   for(const s in scenes)if(!near.has(s))drop(s);
   for(const s of near)if(s)scene(s);
   return true;
 }
-function bar(){const p=history.state?.path||[],b=$('back');b.hidden=p.length<2;if(p.length>1)b.querySelector('span').innerHTML='Назад<em>: '+PLACES[p.at(-2)].t+'</em>'}
+function bar(){const p=history.state?.path||[],b=$('back');b.hidden=p.length<2;if(p.length>1)b.querySelector('span').innerHTML='Назад<em>: '+name(p.at(-2))+'</em>'}
 async function visit(k,from){
   if(busy||k===cur)return;const path=[...(history.state?.path||[]),k];
-  if(await show(k,{from})){$('hint').hidden=true;history.pushState({path},'','#'+k);bar();const prev=path.at(-2);if(prev)scene(prev)}
+  if(await show(k,{from})){if(PLACES[k])$('hint').hidden=true;history.pushState({path},'','#'+k);bar();const prev=path.at(-2);if(PLACES[prev]&&PLACES[k])scene(prev)}
 }
 addEventListener('popstate',async()=>{
   $('all').classList.remove('on');
   while(busy)await new Promise(r=>setTimeout(r,60));
-  const k=history.state?.path?.at(-1)||(PLACES[location.hash.slice(1)]?location.hash.slice(1):HOME);
+  const k=history.state?.path?.at(-1)||(known(location.hash.slice(1))?location.hash.slice(1):HOME);
   if(!history.state)history.replaceState({path:[k]},'');
   bar();await show(k,{back:true});
 });
@@ -153,11 +216,11 @@ $('back').onclick=()=>{if(!busy)history.back()};
 $('open').onclick=()=>{[...$('grid').children].forEach(b=>b.classList.toggle('here',b.dataset.k===cur));$('all').classList.add('on');$('close').focus()};
 const shut=()=>{$('all').classList.remove('on');$('open').focus()};$('close').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('all').classList.contains('on'))shut()});
-for(const k in PLACES){const b=document.createElement('button');b.dataset.k=k;b.innerHTML=`<img loading="lazy" alt="" src="v/${k}.jpg">`;b.append(PLACES[k].t);b.onclick=()=>{$('all').classList.remove('on');visit(k)};$('grid').append(b)}
-$('start').onclick=()=>{$('start').hidden=true;scenes[cur].v.play()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur)scenes[cur].v.play().catch(()=>{})});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{if(tall()===mode||busy)return;mode=tall();const k=cur;for(const s in scenes)drop(s);cur=null;await show(k)},200)});
-(async()=>{const h=location.hash.slice(1),k=history.state?.path?.at(-1)||(PLACES[h]?h:HOME);
+const HOUSE=Object.keys(ROOMS);[['Дом',HOUSE],['Город',Object.keys(PLACES).filter(k=>!HOUSE.includes(k))]].forEach(([t,L])=>{const h=document.createElement('h3');h.textContent=t;$('grid').append(h);for(const k of L){const b=document.createElement('button');b.dataset.k=k;b.innerHTML=`<img loading="lazy" alt="" src="v/${k}.jpg">`;b.append(PLACES[k].t);b.onclick=()=>{$('all').classList.remove('on');visit(k)};$('grid').append(b)}});
+$('start').onclick=()=>{$('start').hidden=true;scenes[cur]?.v.play()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&scenes[cur])scenes[cur].v.play().catch(()=>{})});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(async()=>{if(tall()===mode||busy)return;mode=tall();const k=cur;if(!PLACES[k]){for(const s in scenes)drop(s);return}for(const s in scenes)drop(s);cur=null;await show(k)},200)});
+(async()=>{const h=location.hash.slice(1),k=history.state?.path?.at(-1)||(known(h)?h:HOME);
   if(!history.state?.path)history.replaceState({path:[k]},'');
-  stage.style.background=`#0d0b09 url(v/${k}.jpg) center/cover`;await show(k);stage.style.background='';bar()})();
+  if(PLACES[k])stage.style.background=`#0d0b09 url(v/${k}.jpg) center/cover`;await show(k);stage.style.background='';bar()})();
 </script></body></html>
