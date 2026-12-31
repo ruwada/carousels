@@ -44,6 +44,7 @@
 <p id="wait" hidden role="status">Yükleniyor</p>
 <div id="load"><p>3D oda</p><div><i></i></div><small>Oda açılıyor</small></div>
 
+<script>{const r=new URLSearchParams(location.search).get('r');if(/^[a-z0-9]+$/.test(r||'')){const a=document.querySelector('header a');a.href='../../kompleks-tr/#'+r;a.textContent='Daireye dönün'}}</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
